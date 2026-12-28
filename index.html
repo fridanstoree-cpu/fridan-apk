@@ -2,7 +2,7 @@
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>FRIDANAPKALLMOD</title>
-<meta name="description" content="Unduh APK lengkap dengan versi, ukuran, checksum SHA-256, catatan perubahan, dan panduan pasang.">
+<meta name="description" content="Unduh APK lengkap dengan versi, ukuran, catatan perubahan, dan panduan pasang.">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0b1120;--card:#131b2e;--line:#25324d;--text:#f3f6fc;--mute:#a3afc4;--accent:#1565d8;--accent-text:#74b3ff;--warn:#2b2312;--warn-line:#6b5420}
@@ -122,7 +122,7 @@ let cari = "", kat = "Semua";
 function beranda(){
   const [u,...sisa] = terbaru();
   return `<div class="banner"><h3>Link Ini Masih Dalam Tahap Pengembangam</h3><p style="margin:0">APK sudah pasti dijamin aman ya bosqu 😎. Klik Aplikasi Yang Ingin Diunduh Langsung No Ads.</p></div>
-  ${u?`<section class="hero"><span class="tag">Unggulan</span><h1>${esc(u.nama)}</h1><div>${u.toko?"Play Store":"v"+esc(u.versi)+" • "+esc(u.ukuran)} • ${esc(u.kategori)}</div><div class="acts"><a class="btn" href="#/detail/${u.id}">Lihat detail</a><button class="ghost" data-salin="${u.id}" aria-label="Salin tautan">${ikon(I.salin)}</button></div></section>`:""}
+  ${u?`<section class="hero"><span class="tag">Unggulan</span><h1>${esc(u.nama)}</h1><div>${u.toko?"App Store":"v"+esc(u.versi)+" • "+esc(u.ukuran)} • ${esc(u.kategori)}</div><div class="acts"><a class="btn" href="#/detail/${u.id}">Lihat detail</a><button class="ghost" data-salin="${u.id}" aria-label="Salin tautan">${ikon(I.salin)}</button></div></section>`:""}
   ${sisa.length?judul("baru","Baru diperbarui",1)+sisa.map(baris).join(""):""}
   ${judul("grid","Jelajahi")}<div class="gallery">${APK.map(a=>`<a class="row" href="#/detail/${a.id}">${thumb(a)}<h3>${esc(a.nama)}</h3><span class="meta">${esc(a.jenis)}</span></a>`).join("")}</div>`;
 }
