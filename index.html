@@ -87,7 +87,7 @@ nav a[aria-current]{color:var(--accent-text);font-weight:700}
 
 <script>
 /* ============ BAGIAN YANG ANDA UBAH ============ */
-const KONTAK = "email-anda@contoh.com";
+const KONTAK = "email:fridanmarketstore@gmail.com";
 
 /* Hanya isi dengan APK buatan sendiri, mod aplikasi open-source, atau mod berizin.
    url    : tautan unduh langsung (kosong = tombol unduh nonaktif)
@@ -111,7 +111,7 @@ const I = {
 };
 const warna = ["#1565d8","#0b6e78","#4b4fc4"];
 const thumb = a => `<div class="thumb" style="background:${warna[APK.indexOf(a)%3]}" role="img" aria-label="Ikon ${esc(a.nama)}">${esc(a.nama[0])}</div>`;
-const baris = a => `<article class="row">${thumb(a)}<div class="info"><b>${esc(a.nama)}</b><span class="chip">${a.toko?"Resmi":"v"+esc(a.versi)}</span><span class="meta">${esc(a.kategori)} • ${a.toko?"Play Store":esc(a.ukuran)}</span></div><a class="btn ghost" href="#/detail/${a.id}" aria-label="Buka ${esc(a.nama)}">${ikon(I.panah)}</a></article>`;
+const baris = a => `<article class="row">${thumb(a)}<div class="info"><b>${esc(a.nama)}</b><span class="chip">${a.toko?"Resmi":"v"+esc(a.versi)}</span><span class="meta">${esc(a.kategori)} • ${a.toko?"Mulai Mengunduh":esc(a.ukuran)}</span></div><a class="btn ghost" href="#/detail/${a.id}" aria-label="Buka ${esc(a.nama)}">${ikon(I.panah)}</a></article>`;
 const judul = (i,t,link) => `<div class="head"><h2>${ikon(I[i])}${t}</h2>${link?`<a href="#/katalog">Lihat semua ›</a>`:""}</div>`;
 const terbaru = () => [...APK].sort((a,b)=>b.tanggal.localeCompare(a.tanggal));
 const kosong = (t,p,tombol) => `<div class="empty">${ikon(I.cari)}<h3>${t}</h3><p class="mute">${p}</p>${tombol}</div>`;
