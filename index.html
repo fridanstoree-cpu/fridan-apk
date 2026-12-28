@@ -87,27 +87,15 @@ nav a[aria-current]{color:var(--accent-text);font-weight:700}
 
 <script>
 /* ============ BAGIAN YANG ANDA UBAH ============ */
-const KONTAK = "fridanmarketstoree@gmail.com";
+const KONTAK = "email-fridanmarketstore.com";
 
 /* Hanya isi dengan APK buatan sendiri, mod aplikasi open-source, atau mod berizin.
    url    : tautan unduh langsung (kosong = tombol unduh nonaktif)
    sha256 : hasil perintah  sha256sum namafile.apk                              */
 const APK = [
- {id:"catatan-plus", nama:"Catatan Plus (Contoh)", versi:"2.4.0", ukuran:"18,6 MB", kategori:"Produktivitas", jenis:"Mod open-source",
-  android:"8.0+", tanggal:"2026-12-20", paket:"com.contoh.catatanplus", lisensi:"GPL-3.0", sumber:"", url:"", sha256:"",
-  deskripsi:"Aplikasi catatan ringan dengan tema tambahan dan ekspor ke teks.",
-  izin:["Penyimpanan: untuk ekspor dan impor catatan"],
-  ubah:["2.4.0: tema gelap AMOLED","2.3.1: perbaikan ekspor catatan panjang"]},
- {id:"pemutar-ringan", nama:"Pemutar Ringan (Contoh)", versi:"1.8.2", ukuran:"24,1 MB", kategori:"Multimedia", jenis:"Buatan sendiri",
-  android:"7.0+", tanggal:"2026-12-12", paket:"com.contoh.pemutar", lisensi:"MIT", sumber:"", url:"", sha256:"",
-  deskripsi:"Pemutar musik lokal tanpa akun.",
-  izin:["Media: untuk membaca berkas musik","Notifikasi: untuk kontrol pemutaran"],
-  ubah:["1.8.2: kontrol di layar kunci diperbaiki","1.8.0: pengatur waktu tidur"]},
- {id:"kalkulator-tema", nama:"Kalkulator Tema (Contoh)", versi:"3.0.1", ukuran:"6,3 MB", kategori:"Alat", jenis:"Mod berizin",
-  android:"6.0+", tanggal:"2026-11-30", paket:"com.contoh.kalkulator", lisensi:"Izin tertulis pengembang", sumber:"", url:"", sha256:"",
-  deskripsi:"Kalkulator dengan pilihan tema warna.",
-  izin:["Tidak meminta izin khusus"],
-  ubah:["3.0.1: tombol riwayat diperbesar","3.0.0: tampilan baru"]},
+ {id:"roblox", toko:true, nama:"Roblox", versi:"", ukuran:"", kategori:"Game", jenis:"Tautan resmi", tanggal:"2026-12-28",
+  url:"https://lku.to/sxtgF",
+  deskripsi:"Roblox mod fly jump walk and dll."},
 ];
 /* ============ AKHIR BAGIAN UBAH ============ */
 
@@ -123,7 +111,7 @@ const I = {
 };
 const warna = ["#1565d8","#0b6e78","#4b4fc4"];
 const thumb = a => `<div class="thumb" style="background:${warna[APK.indexOf(a)%3]}" role="img" aria-label="Ikon ${esc(a.nama)}">${esc(a.nama[0])}</div>`;
-const baris = a => `<article class="row">${thumb(a)}<div class="info"><b>${esc(a.nama)}</b><span class="chip">v${esc(a.versi)}</span><span class="meta">${esc(a.kategori)} • ${esc(a.ukuran)}</span></div><a class="btn ghost" href="#/detail/${a.id}" aria-label="Buka ${esc(a.nama)}">${ikon(I.panah)}</a></article>`;
+const baris = a => `<article class="row">${thumb(a)}<div class="info"><b>${esc(a.nama)}</b><span class="chip">${a.toko?"Resmi":"v"+esc(a.versi)}</span><span class="meta">${esc(a.kategori)} • ${a.toko?"Mulai Unduhan":esc(a.ukuran)}</span></div><a class="btn ghost" href="#/detail/${a.id}" aria-label="Buka ${esc(a.nama)}">${ikon(I.panah)}</a></article>`;
 const judul = (i,t,link) => `<div class="head"><h2>${ikon(I[i])}${t}</h2>${link?`<a href="#/katalog">Lihat semua ›</a>`:""}</div>`;
 const terbaru = () => [...APK].sort((a,b)=>b.tanggal.localeCompare(a.tanggal));
 const kosong = (t,p,tombol) => `<div class="empty">${ikon(I.cari)}<h3>${t}</h3><p class="mute">${p}</p>${tombol}</div>`;
@@ -134,8 +122,8 @@ let cari = "", kat = "Semua";
 function beranda(){
   const [u,...sisa] = terbaru();
   return `<div class="banner"><h3>Periksa checksum sebelum memasang</h3><p style="margin:0">APK dari luar Play Store punya risiko. Cocokkan SHA-256 dan baca izinnya.</p></div>
-  ${u?`<section class="hero"><span class="tag">Unggulan</span><h1>${esc(u.nama)}</h1><div>v${esc(u.versi)} • ${esc(u.ukuran)} • ${esc(u.kategori)}</div><div class="acts"><a class="btn" href="#/detail/${u.id}">Lihat detail</a><button class="ghost" data-salin="${u.id}" aria-label="Salin tautan">${ikon(I.salin)}</button></div></section>`:""}
-  ${judul("baru","Baru diperbarui",1)}${sisa.map(baris).join("")}
+  ${u?`<section class="hero"><span class="tag">Unggulan</span><h1>${esc(u.nama)}</h1><div>${u.toko?"Play Store":"v"+esc(u.versi)+" • "+esc(u.ukuran)} • ${esc(u.kategori)}</div><div class="acts"><a class="btn" href="#/detail/${u.id}">Lihat detail</a><button class="ghost" data-salin="${u.id}" aria-label="Salin tautan">${ikon(I.salin)}</button></div></section>`:""}
+  ${sisa.length?judul("baru","Baru diperbarui",1)+sisa.map(baris).join(""):""}
   ${judul("grid","Jelajahi")}<div class="gallery">${APK.map(a=>`<a class="row" href="#/detail/${a.id}">${thumb(a)}<h3>${esc(a.nama)}</h3><span class="meta">${esc(a.jenis)}</span></a>`).join("")}</div>`;
 }
 
@@ -155,6 +143,11 @@ function saring(){
 function detail(id){
   const a = APK.find(x=>x.id===id);
   if(!a) return kosong("Berkas tidak ditemukan","Tautan mungkin sudah berubah.",`<a class="btn" href="#/katalog">Buka katalog</a>`);
+  if(a.toko) return `<div class="crumb"><a href="#/">Beranda</a>›<a href="#/katalog">Katalog</a>›<span>${esc(a.nama)}</span></div>
+  <div class="row">${thumb(a)}<div class="info"><h1 style="font-size:20px;margin:0">${esc(a.nama)}</h1><span class="chip">${esc(a.jenis)}</span></div></div>
+  <a class="btn wide" href="${esc(a.url)}" rel="noopener">Mulai Unduhan</a>
+  <button class="ghost wide" data-salin="${a.id}" style="margin-top:8px">${ikon(I.salin)}Salin tautan</button>
+  <h2>Deskripsi</h2><p>${esc(a.deskripsi)}</p>`;
   const lain = APK.filter(x=>x!==a).slice(0,2);
   return `<div class="crumb"><a href="#/">Beranda</a>›<a href="#/katalog">Katalog</a>›<span>${esc(a.nama)}</span></div>
   <div class="row">${thumb(a)}<div class="info"><h1 style="font-size:20px;margin:0">${esc(a.nama)}</h1><span class="chip">${esc(a.jenis)}</span></div></div>
@@ -167,7 +160,7 @@ function detail(id){
   <h2>${ikon(I.awas)}Catatan penting</h2><div class="box warn"><ul><li>Tanda tangan APK ini berbeda dari versi resmi, jadi tidak bisa menimpanya. Cadangkan data sebelum menghapus versi resmi.</li><li>Biarkan Play Protect aktif. Jika muncul peringatan, batalkan dan laporkan kepada kami.</li><li>Jangan masuk dengan akun utama. Aplikasi modifikasi bisa melanggar ketentuan layanan dan membuat akun diblokir.</li></ul></div>
   <h2>Izin yang diminta</h2><div class="box"><ul>${a.izin.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
   <h2>Info berkas</h2><table>${[["Versi",a.versi],["Ukuran",a.ukuran],["Android",a.android],["Kategori",a.kategori],["Diperbarui",new Date(a.tanggal+"T00:00").toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"})],["Nama paket",a.paket],["Lisensi",a.lisensi]].map(([k,v])=>`<tr><td>${k}</td><td>${esc(v)}</td></tr>`).join("")}<tr><td>Kode sumber</td><td>${a.sumber?`<a style="color:var(--accent-text)" href="${esc(a.sumber)}" rel="noopener">Buka sumber</a>`:"Belum dicantumkan"}</td></tr></table>
-  <h2>Terkait</h2>${lain.map(baris).join("")}`;
+  ${lain.length?"<h2>Terkait</h2>"+lain.map(baris).join(""):""}`;
 }
 
 const tanya = [
@@ -206,7 +199,7 @@ async function salin(teks,pesan){
 document.addEventListener("click",e=>{
   const b = e.target.closest("button"); if(!b) return;
   const d = b.dataset;
-  if(d.salin){ const a=APK.find(x=>x.id===d.salin); salin(a.url ? new URL(a.url,location.href).href : location.href.split("#")[0]+"#/detail/"+a.id, a.url?"Tautan unduhan disalin":"Tautan halaman disalin"); }
+  if(d.salin){ const a=APK.find(x=>x.id===d.salin); salin(a.url ? new URL(a.url,location.href).href : location.href.split("#")[0]+"#/detail/"+a.id, a.url?(a.toko?"Tautan Play Store disalin":"Tautan unduhan disalin"):"Tautan halaman disalin"); }
   if(d.hash) salin(APK.find(x=>x.id===d.hash).sha256,"Checksum disalin");
   if(d.kat){ kat=d.kat; app.querySelectorAll("[data-kat]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.kat===kat)); saring(); }
   if("reset" in d){ cari=""; kat="Semua"; render(); }
