@@ -99,9 +99,7 @@ const APK = [
   deskripsi:"Tanpa Iklan Dan Dengarkan Musik Sepuasnya Dengan Nyaman.",
   izin:["Tidak meminta izin khusus"],
   ubah:["2161: rilis pertama"]},
- {id:"roblox", toko:true, nama:"Roblox", versi:"Versi Terbaru", ukuran:"291", kategori:"Game", jenis:"Versi Terbaru", tanggal:"2026-12-28",
-  url:"https://lku.to/sxtgF",
-  deskripsi:"Roblox mod fly jump walk and dll."},
+  {
 ];
 /* ============ AKHIR BAGIAN UBAH ============ */
 
@@ -127,7 +125,7 @@ let cari = "", kat = "Semua";
 
 function beranda(){
   const [u,...sisa] = terbaru();
-  return `<div class="banner"><h3>Periksa checksum sebelum memasang</h3><p style="margin:0">APK dari luar Play Store punya risiko. Cocokkan SHA-256 dan baca izinnya.</p></div>
+  return `<div class="banner"><h3>Link Ini Masih Dalam Tahap Pengembangan</h3><p style="margin:0">Link Versi Ini Sedang Dalam Tahap Pengembangan Dan Bijak Dalam Menggunakan Mod Ini. Dilarang Keras Menjualkan File Dari Sini.</p></div>
   ${u?`<section class="hero"><span class="tag">Unggulan</span><h1>${esc(u.nama)}</h1><div>${u.toko?"Play Store":"v"+esc(u.versi)+" • "+esc(u.ukuran)} • ${esc(u.kategori)}</div><div class="acts"><a class="btn" href="#/detail/${u.id}">Lihat detail</a><button class="ghost" data-salin="${u.id}" aria-label="Salin tautan">${ikon(I.salin)}</button></div></section>`:""}
   ${sisa.length?judul("baru","Baru diperbarui",1)+sisa.map(baris).join(""):""}
   ${judul("grid","Jelajahi")}<div class="gallery">${APK.map(a=>`<a class="row" href="#/detail/${a.id}">${thumb(a)}<h3>${esc(a.nama)}</h3><span class="meta">${esc(a.jenis)}</span></a>`).join("")}</div>`;
