@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>FRIDANMODDEDAPKFREE</title>
+<title>FRIDANAPKALLMOD</title>
 <meta name="description" content="Unduh APK lengkap dengan versi, ukuran, checksum SHA-256, catatan perubahan, dan panduan pasang.">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -115,13 +115,13 @@ const baris = a => `<article class="row">${thumb(a)}<div class="info"><b>${esc(a
 const judul = (i,t,link) => `<div class="head"><h2>${ikon(I[i])}${t}</h2>${link?`<a href="#/katalog">Lihat semua ›</a>`:""}</div>`;
 const terbaru = () => [...APK].sort((a,b)=>b.tanggal.localeCompare(a.tanggal));
 const kosong = (t,p,tombol) => `<div class="empty">${ikon(I.cari)}<h3>${t}</h3><p class="mute">${p}</p>${tombol}</div>`;
-const footer = `<footer><b>FRIDANMODDEDAPKFREE</b><p class="meta">Hanya APK buatan sendiri, mod open-source, dan mod berizin.</p><div class="cols"><a href="#/">Beranda</a><a href="#/katalog">Katalog</a><a href="#/panduan">Panduan & FAQ</a><a href="#/kontak">Kontak & laporan</a></div></footer>`;
+const footer = `<footer><b>FRIDANMODDEDAPKFREE</b><p class="meta">Dilarang Menjualkan Mod Ini, dan mod berizin ,jika melanggar maka akan dikenakan sanksi.</p><div class="cols"><a href="#/">Beranda</a><a href="#/katalog">Katalog</a><a href="#/panduan">Panduan & FAQ</a><a href="#/kontak">Kontak & laporan</a></div></footer>`;
 
 let cari = "", kat = "Semua";
 
 function beranda(){
   const [u,...sisa] = terbaru();
-  return `<div class="banner"><h3>Periksa checksum sebelum memasang</h3><p style="margin:0">APK dari luar Play Store punya risiko. Cocokkan SHA-256 dan baca izinnya.</p></div>
+  return `<div class="banner"><h3>Link Ini Masih Dalam Tahap Pengembangam</h3><p style="margin:0">APK sudah pasti dijamin aman ya bosqu 😎. Klik Aplikasi Yang Ingin Diunduh Langsung No Ads.</p></div>
   ${u?`<section class="hero"><span class="tag">Unggulan</span><h1>${esc(u.nama)}</h1><div>${u.toko?"Play Store":"v"+esc(u.versi)+" • "+esc(u.ukuran)} • ${esc(u.kategori)}</div><div class="acts"><a class="btn" href="#/detail/${u.id}">Lihat detail</a><button class="ghost" data-salin="${u.id}" aria-label="Salin tautan">${ikon(I.salin)}</button></div></section>`:""}
   ${sisa.length?judul("baru","Baru diperbarui",1)+sisa.map(baris).join(""):""}
   ${judul("grid","Jelajahi")}<div class="gallery">${APK.map(a=>`<a class="row" href="#/detail/${a.id}">${thumb(a)}<h3>${esc(a.nama)}</h3><span class="meta">${esc(a.jenis)}</span></a>`).join("")}</div>`;
@@ -145,9 +145,9 @@ function detail(id){
   if(!a) return kosong("Berkas tidak ditemukan","Tautan mungkin sudah berubah.",`<a class="btn" href="#/katalog">Buka katalog</a>`);
   if(a.toko) return `<div class="crumb"><a href="#/">Beranda</a>›<a href="#/katalog">Katalog</a>›<span>${esc(a.nama)}</span></div>
   <div class="row">${thumb(a)}<div class="info"><h1 style="font-size:20px;margin:0">${esc(a.nama)}</h1><span class="chip">${esc(a.jenis)}</span></div></div>
-  <a class="btn wide" href="${esc(a.url)}" rel="noopener">Buka di Play Store</a>
+  <a class="btn wide" href="${esc(a.url)}" rel="noopener">Mulai Unduhan</a>
   <button class="ghost wide" data-salin="${a.id}" style="margin-top:8px">${ikon(I.salin)}Salin tautan</button>
-  <h2>Deskripsi</h2><p>${esc(a.deskripsi)}</p>`;
+  <h2>Deskripsi</h2><p>${esc(a.deskripsi)}</p>`; Test
   const lain = APK.filter(x=>x!==a).slice(0,2);
   return `<div class="crumb"><a href="#/">Beranda</a>›<a href="#/katalog">Katalog</a>›<span>${esc(a.nama)}</span></div>
   <div class="row">${thumb(a)}<div class="info"><h1 style="font-size:20px;margin:0">${esc(a.nama)}</h1><span class="chip">${esc(a.jenis)}</span></div></div>
@@ -157,7 +157,7 @@ function detail(id){
   ${a.sha256?`<code class="hash">${esc(a.sha256)}</code><button class="ghost wide" data-hash="${a.id}">${ikon(I.salin)}Salin checksum</button>`:`<div class="box mute">Belum diisi. Jangan pasang berkas yang tidak punya checksum.</div>`}
   <h2>Deskripsi</h2><p>${esc(a.deskripsi)}</p>
   <h2>Catatan perubahan</h2><div class="box"><ul>${a.ubah.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
-  <h2>${ikon(I.awas)}Catatan penting</h2><div class="box warn"><ul><li>Tanda tangan APK ini berbeda dari versi resmi, jadi tidak bisa menimpanya. Cadangkan data sebelum menghapus versi resmi.</li><li>Biarkan Play Protect aktif. Jika muncul peringatan, batalkan dan laporkan kepada kami.</li><li>Jangan masuk dengan akun utama. Aplikasi modifikasi bisa melanggar ketentuan layanan dan membuat akun diblokir.</li></ul></div>
+  <h2>${ikon(I.awas)}Catatan penting</h2><div class="box warn"><ul><li>Tanda tangan APK ini berbeda dari versi resmi, jadi tidak bisa menimpanya. Cadangkan data sebelum menghapus versi resmi.</li><li>Kalau Gagal Matikan PlayProtect Di PlayStore. Jika Ada Yang Menjualkan File Ini, laporkan kepada kami.</li><li>Jangan masuk dengan akun utama. Aplikasi modifikasi bisa melanggar ketentuan layanan dan membuat akun diblokir.</li></ul></div>
   <h2>Izin yang diminta</h2><div class="box"><ul>${a.izin.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
   <h2>Info berkas</h2><table>${[["Versi",a.versi],["Ukuran",a.ukuran],["Android",a.android],["Kategori",a.kategori],["Diperbarui",new Date(a.tanggal+"T00:00").toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"})],["Nama paket",a.paket],["Lisensi",a.lisensi]].map(([k,v])=>`<tr><td>${k}</td><td>${esc(v)}</td></tr>`).join("")}<tr><td>Kode sumber</td><td>${a.sumber?`<a style="color:var(--accent-text)" href="${esc(a.sumber)}" rel="noopener">Buka sumber</a>`:"Belum dicantumkan"}</td></tr></table>
   ${lain.length?"<h2>Terkait</h2>"+lain.map(baris).join(""):""}`;
@@ -168,7 +168,7 @@ const tanya = [
  ["Bagaimana mengecek checksum?","<p>Di Termux: <code>sha256sum nama-berkas.apk</code></p><p>Di Windows: <code>certutil -hashfile nama-berkas.apk SHA256</code></p><p>Hasilnya harus sama persis dengan yang tertera. Jika beda, hapus berkasnya.</p>"],
  ["Mengapa muncul \"Aplikasi tidak terpasang\"?","<p>Penyebab umum: versi resmi dengan nama paket sama masih terpasang (tanda tangan berbeda), versi Android terlalu lama, ruang penyimpanan penuh, atau unduhan tidak utuh.</p><p>Menghapus versi lama akan menghapus datanya. Cadangkan dulu.</p>"],
  ["Play Protect memberi peringatan. Apa yang harus dilakukan?","<p>Jangan pasang dan jangan matikan Play Protect. Hapus berkas, lalu laporkan lewat halaman Kontak.</p>"],
- ["Apakah akun saya aman?","<p>Tidak ada jaminan. Hindari masuk dengan akun utama, jangan beri izin yang tidak perlu (SMS, aksesibilitas, kontak), dan ganti kata sandi jika curiga.</p>"],
+ ["Apakah akun saya aman?","<p>Ya Jelas Aman Dong 😎. Hindari masuk dengan akun utama yaa guys, jangan beri izin yang tidak perlu (SMS, aksesibilitas, kontak), dan ganti kata sandi jika curiga.</p>"],
 ];
 const panduan = () => `<h1>Panduan pasang & FAQ</h1><div class="box warn">APK dari luar toko resmi dipasang atas risiko Anda sendiri.</div>${tanya.map(([q,j],i)=>`<details${i?"":" open"}><summary>${q}</summary><div>${j}</div></details>`).join("")}`;
 
@@ -185,7 +185,7 @@ function render(){
   if(hal==="kontak") $("#k").onsubmit = e => {e.preventDefault(); location.href=`mailto:${KONTAK}?subject=${encodeURIComponent($("#jenis").value)}&body=${encodeURIComponent($("#pesan").value)}`};
   const aktif = hal==="detail" ? "katalog" : (["katalog","panduan","kontak"].includes(hal)?hal:"");
   $("nav").innerHTML = [["","rumah","Beranda"],["katalog","grid","Katalog"],["panduan","buku","Panduan"],["kontak","surat","Kontak"]].map(([p,i,t])=>`<a href="#/${p}"${p===aktif?' aria-current="page"':""}>${ikon(I[i])}${t}</a>`).join("");
-  const h = app.querySelector("h1"); document.title = (hal && h ? h.textContent+" | " : "") + "FRIDANMODDEDAPKFREE";
+  const h = app.querySelector("h1"); document.title = (hal && h ? h.textContent+" | " : "") + "FRIDANAPKALLMOD";
   scrollTo(0,0);
 }
 
