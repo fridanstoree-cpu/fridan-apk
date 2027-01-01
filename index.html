@@ -1,0 +1,1063 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>FRIDANAPPMODSTORE</title>
+<meta name="description" content="Unduh APK lengkap dengan versi, ukuran, catatan perubahan, dan panduan pasang.">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#000000;
+  --bg-elev:#1c1c1e;
+  --bg-fill:#2c2c2e;
+  --glass:rgba(22,22,24,0.78);
+  --line:rgba(84,84,88,0.48);
+  --text:#ffffff;
+  --mute:#98989f;
+  --accent:#0a84ff;
+  --accent-hover:#409cff;
+  --accent-soft:rgba(10,132,255,0.18);
+  --btn-gray:#2c2c2e;
+  --warn:#2c2210;
+  --warn-line:#6e5420;
+  --shadow:0 12px 32px rgba(0,0,0,0.45);
+}
+:root[data-theme=light]{
+  --bg:#f2f2f7;
+  --bg-elev:#ffffff;
+  --bg-fill:#e5e5ea;
+  --glass:rgba(249,249,249,0.82);
+  --line:rgba(60,60,67,0.18);
+  --text:#000000;
+  --mute:#6e6e73;
+  --accent:#007aff;
+  --accent-hover:#0062cc;
+  --accent-soft:rgba(0,122,255,0.12);
+  --btn-gray:#efeff4;
+  --warn:#fff8e6;
+  --warn-line:#e8cd85;
+  --shadow:0 10px 28px rgba(0,0,0,0.08);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font:15px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Be Vietnam Pro",system-ui,sans-serif;
+  padding-bottom:calc(84px + env(safe-area-inset-bottom));
+  overflow-wrap:anywhere;
+}
+
+.live-clock{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:7px 9px;border:1px solid var(--line);
+  border-radius:10px;background:var(--bg-elev);
+  color:var(--text);font-size:12px;font-weight:700;
+  font-variant-numeric:tabular-nums;letter-spacing:.02em;
+  white-space:nowrap;
+}
+.live-clock small{font-size:9px;color:var(--mute);font-weight:700}
+@media(max-width:360px){.live-clock{font-size:10px;padding:6px;gap:3px}}
+
+header,.row,.head,nav,.acts{display:flex;align-items:center;gap:12px}
+header,.head{justify-content:space-between}
+header{
+  padding:8px 16px;
+  border-bottom:.5px solid var(--line);
+  background:var(--glass);
+  backdrop-filter:saturate(180%) blur(20px);
+  -webkit-backdrop-filter:saturate(180%) blur(20px);
+  position:sticky;top:0;z-index:20;
+}
+main{max-width:640px;margin:auto;padding:12px 16px 24px}
+a{color:inherit;text-decoration:none}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:14px;letter-spacing:-0.01em;min-height:44px;min-width:0}
+.brand span span{color:var(--accent)}
+.logo{
+  width:30px;height:30px;border-radius:8px;
+  background:linear-gradient(180deg,#1ea7ff 0%,#007aff 100%);
+  display:grid;place-items:center;flex:none;
+  box-shadow:0 2px 8px rgba(0,122,255,0.35);
+}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.logo svg{stroke:#fff;width:18px;height:18px}
+.header-acts{display:flex;align-items:center;gap:10px}
+.status-dot{
+  width:10px;height:10px;border-radius:50%;
+  background:#30d158;
+  box-shadow:0 0 0 0 rgba(48,209,88,0.7);
+  animation:kedip 1.4s ease-in-out infinite;
+  flex:none;
+}
+@keyframes kedip{
+  0%,100%{opacity:1;box-shadow:0 0 8px 2px rgba(48,209,88,0.85)}
+  50%{opacity:.25;box-shadow:0 0 0 0 rgba(48,209,88,0)}
+}
+.icon-btn{
+  width:36px;height:36px;min-width:36px;min-height:36px;padding:0;
+  border-radius:50%;background:var(--btn-gray);color:var(--text);
+  border:.5px solid var(--line);display:inline-flex;align-items:center;justify-content:center;
+}
+.icon-btn svg{width:18px;height:18px}
+
+
+.today-head{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:12px;margin:0 0 12px;flex-wrap:wrap;
+}
+.today-head h1{margin:0}
+.donate-pill{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:8px 14px;border-radius:999px;
+  background:linear-gradient(135deg,#ff9f0a 0%,#ff6b00 100%);
+  color:#fff;font-size:12px;font-weight:700;letter-spacing:.01em;
+  box-shadow:0 6px 16px rgba(255,107,0,0.35);
+  border:.5px solid rgba(255,255,255,0.28);
+  text-decoration:none;white-space:nowrap;
+  transition:transform .15s,box-shadow .15s,opacity .15s;
+}
+.donate-pill:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(255,107,0,0.45)}
+.donate-pill:active{transform:scale(.96);opacity:.9}
+.donate-pill svg{width:15px;height:15px;stroke:#fff;fill:none;stroke-width:2.1;flex:none}
+
+/* Live Donate Alert Bar (berakhir otomatis 3 jam setelah muncul) */
+.live-donate-bar{
+  display:none;
+  align-items:center;gap:10px;
+  padding:10px 14px;margin:0 0 14px;
+  border-radius:14px;
+  background:linear-gradient(135deg,rgba(255,159,10,0.16) 0%,rgba(255,107,0,0.12) 100%);
+  border:1px solid rgba(255,159,10,0.55);
+  box-shadow:0 6px 18px rgba(255,107,0,0.18);
+  animation:donatePop .35s ease;
+}
+.live-donate-bar.show{display:flex}
+@keyframes donatePop{from{opacity:0;transform:translateY(-6px) scale(.98)}to{opacity:1;transform:none}}
+.live-donate-badge{
+  display:inline-flex;align-items:center;gap:5px;flex:none;
+  padding:4px 9px;border-radius:999px;
+  background:linear-gradient(135deg,#ff9f0a 0%,#ff6b00 100%);
+  color:#fff;font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;
+}
+.live-donate-badge::before{
+  content:"";width:6px;height:6px;border-radius:50%;background:#fff;
+  animation:kedip 1.1s ease-in-out infinite;
+}
+.live-donate-content{flex:1;min-width:0}
+.live-donate-top{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;font-size:13px}
+.live-donate-top strong{color:var(--text)}
+.live-donate-amount{color:#ff9f0a;font-weight:800;font-variant-numeric:tabular-nums}
+.live-donate-msg{font-size:13px;color:var(--text);margin-top:2px;line-height:1.35;word-break:break-word}
+.live-donate-timer{
+  font-size:11px;color:var(--mute);margin-top:4px;
+  font-variant-numeric:tabular-nums;
+}
+.live-donate-close{
+  flex:none;width:28px;height:28px;min-width:28px;min-height:28px;padding:0;
+  border-radius:50%;background:rgba(255,255,255,0.1);color:var(--mute);
+  font-size:16px;line-height:1;
+}
+.live-donate-close:hover{background:rgba(255,255,255,0.18);color:var(--text)}
+.donate-sim-btn{
+  background:none;border:0;color:var(--accent);font-size:12px;font-weight:600;
+  padding:4px 0;min-height:auto;min-width:auto;cursor:pointer;text-decoration:underline;
+}
+.ios-date{
+  font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;
+  color:var(--mute);margin:6px 0 2px;
+}
+h1{font-size:32px;font-weight:700;letter-spacing:-0.03em;line-height:1.15;margin:0 0 12px}
+h2{font-size:20px;font-weight:700;letter-spacing:-0.02em;margin:22px 0 10px;display:flex;align-items:center;gap:8px}
+h3{font-size:16px;font-weight:600;letter-spacing:-0.01em;margin:0 0 3px}
+p{margin:0 0 10px}
+.mute,.meta{color:var(--mute)}.meta{font-size:13px}
+.head a{color:var(--accent);font-size:15px;font-weight:500;min-height:44px;display:grid;place-items:center;margin-top:12px}
+.head h2{margin-bottom:8px}
+
+button,.btn{
+  min-height:44px;min-width:44px;border:0;border-radius:999px;
+  background:var(--accent);color:#fff;
+  font:600 15px -apple-system,BlinkMacSystemFont,"SF Pro Text","Be Vietnam Pro",system-ui,sans-serif;
+  cursor:pointer;transition:transform .15s,opacity .15s,background-color .15s;
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0 18px;
+}
+button:hover,.btn:hover{background:var(--accent-hover)}
+button:active,.btn:active{transform:scale(.97);opacity:.9}
+.ghost{background:var(--btn-gray);color:var(--accent);border:0}
+.ghost:hover{background:var(--accent-soft)}
+.get-btn{
+  min-height:30px;min-width:74px;padding:0 14px;border-radius:999px;
+  background:var(--btn-gray);color:var(--accent);font-size:13px;font-weight:700;
+  text-transform:uppercase;letter-spacing:.02em;flex:none;
+}
+.get-btn:hover{background:var(--accent-soft)}
+.wide{width:100%;border-radius:14px;min-height:48px}
+button:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+main:focus{outline:none}
+
+.banner{
+  border-radius:16px;padding:14px 16px;
+  background:var(--bg-elev);border:.5px solid var(--line);
+  margin-bottom:16px;display:flex;flex-direction:column;gap:4px;
+}
+.banner .tag-pill{
+  font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;
+  color:var(--accent);margin-bottom:2px;
+}
+
+.hero{
+  border-radius:20px;overflow:hidden;position:relative;color:#fff;
+  background:linear-gradient(180deg,rgba(0,0,0,0.08) 0%,rgba(0,0,0,0.72) 100%),linear-gradient(135deg,#007aff 0%,#5856d6 55%,#1b1f3b 100%);
+  box-shadow:var(--shadow);padding:88px 18px 18px;margin-bottom:10px;
+}
+.hero .tag{
+  position:absolute;top:14px;left:16px;
+  font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;
+  color:rgba(255,255,255,0.88);background:rgba(0,0,0,0.28);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  padding:4px 10px;border-radius:999px;
+}
+.hero-head{display:flex;align-items:center;gap:14px}
+.hero-logo{
+  width:68px;height:68px;border-radius:22%;flex:none;
+  background:rgba(255,255,255,0.18);border:.5px solid rgba(255,255,255,0.35);
+  box-shadow:0 8px 20px rgba(0,0,0,0.32);
+  display:grid;place-items:center;font-weight:700;font-size:28px;color:#fff;overflow:hidden;
+}
+.hero-logo img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-info{flex:1;min-width:0}
+.hero h1{font-size:24px;margin:0 0 2px;letter-spacing:-0.02em}
+.hero-sub{font-size:13px;color:rgba(255,255,255,0.82)}
+.hero .acts{margin-top:16px;gap:10px}
+.hero .btn{
+  flex:1;background:#fff;color:#007aff;min-height:42px;font-weight:700;
+}
+.hero .btn:hover{background:rgba(255,255,255,0.9)}
+.hero .ghost{
+  width:42px;height:42px;min-width:42px;min-height:42px;padding:0;
+  background:rgba(255,255,255,0.2);color:#fff;
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+}
+
+.list-card{background:var(--bg-elev);border-radius:16px;padding:4px 14px;border:.5px solid var(--line)}
+.row{padding:11px 0;margin:0;border-bottom:.5px solid var(--line);background:transparent}
+.row:last-child{border-bottom:0}
+.thumb{
+  width:56px;height:56px;border-radius:22%;flex:none;
+  display:grid;place-items:center;font-weight:700;font-size:22px;color:#fff;overflow:hidden;
+  border:.5px solid var(--line);
+}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.info{flex:1;min-width:0}
+.info b{font-size:16px;font-weight:600;letter-spacing:-0.01em;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.info .meta{margin-top:1px;display:block}
+.chip{font-size:11px;padding:2px 8px;border-radius:6px;background:var(--accent-soft);color:var(--accent);font-weight:700;margin-right:6px;display:inline-block}
+
+.gallery{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:none}
+.gallery::-webkit-scrollbar{display:none}
+.g-card{
+  flex:0 0 148px;scroll-snap-align:start;
+  background:var(--bg-elev);border:.5px solid var(--line);border-radius:16px;
+  padding:12px;display:flex;flex-direction:column;gap:8px;
+}
+.g-card h3{font-size:14px;margin:0}
+
+.detail-top{display:flex;align-items:flex-start;gap:14px;margin:8px 0 16px}
+.detail-logo{
+  width:92px;height:92px;border-radius:22%;flex:none;
+  display:grid;place-items:center;font-weight:700;font-size:36px;color:#fff;overflow:hidden;
+  box-shadow:0 6px 18px rgba(0,0,0,0.18);border:.5px solid var(--line);
+}
+.detail-logo img{width:100%;height:100%;object-fit:cover;display:block}
+.detail-meta{flex:1;min-width:0;display:flex;flex-direction:column;min-height:92px}
+.detail-meta h1{font-size:22px;margin:0 0 2px;letter-spacing:-0.02em}
+.detail-meta .meta{margin-bottom:auto}
+.detail-acts{display:flex;align-items:center;gap:8px;margin-top:10px}
+.detail-acts .btn{min-height:36px;padding:0 22px;font-size:14px;font-weight:700}
+.detail-acts .ghost{width:36px;height:36px;min-width:36px;min-height:36px;padding:0;border-radius:50%}
+
+.stats-strip{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  border-top:.5px solid var(--line);border-bottom:.5px solid var(--line);
+  padding:12px 0;margin:14px 0 18px;text-align:center;
+}
+.stats-strip div{border-right:.5px solid var(--line);padding:0 6px}
+.stats-strip div:last-child{border-right:0}
+.stats-strip span{display:block;font-size:10px;font-weight:700;text-transform:uppercase;color:var(--mute);letter-spacing:.04em}
+.stats-strip strong{display:block;font-size:16px;font-weight:700;margin-top:2px}
+
+
+.view-count{
+  display:inline-flex;align-items:center;gap:5px;
+  color:var(--mute);font-size:11px;font-weight:600;
+  white-space:nowrap;margin-top:3px;
+}
+.view-count svg{width:13px;height:13px;flex:none}
+.detail-views{
+  display:flex;align-items:center;gap:7px;
+  padding:10px 12px;margin:10px 0 14px;
+  border:1px solid var(--line);border-radius:12px;
+  background:var(--bg-elev);color:var(--mute);font-size:13px;
+}
+.detail-views strong{color:var(--text);font-variant-numeric:tabular-nums}
+
+input,select,textarea{
+  width:100%;min-height:44px;border-radius:12px;border:.5px solid var(--line);
+  background:var(--bg-elev);color:var(--text);
+  font:16px -apple-system,BlinkMacSystemFont,"SF Pro Text","Be Vietnam Pro",system-ui,sans-serif;
+  padding:10px 14px;
+}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
+.search{display:flex;gap:8px;margin-bottom:10px}
+.search input{border-radius:12px;background:var(--btn-gray);border:0}
+.search button{border-radius:12px;min-width:44px;padding:0 12px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+.filters button{min-height:34px;padding:0 14px;font-size:13px;font-weight:600}
+.filters button[aria-pressed=false]{background:var(--bg-elev);color:var(--text);border:.5px solid var(--line)}
+.filters button[aria-pressed=true]{background:var(--accent);color:#fff}
+
+.box{background:var(--bg-elev);border:.5px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+.warn{background:var(--warn);border-color:var(--warn-line)}
+ul,ol{margin:0;padding-left:20px}li{margin-bottom:6px}
+table{width:100%;border-collapse:collapse;table-layout:fixed;background:var(--bg-elev);border-radius:16px;overflow:hidden;border:.5px solid var(--line)}
+td{padding:11px 14px;border-bottom:.5px solid var(--line);vertical-align:top;font-size:14px}
+tr:last-child td{border-bottom:0}
+td:first-child{color:var(--mute);width:38%}
+code{font:12px ui-monospace,monospace;word-break:break-all}
+.hash{display:block;padding:12px;border-radius:12px;background:var(--bg-elev);border:.5px solid var(--line);margin-bottom:8px}
+details{background:var(--bg-elev);border:.5px solid var(--line);border-radius:14px;margin-bottom:8px;padding:0 14px}
+summary{min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:600;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--accent);font-size:22px;font-weight:400}
+details[open] summary::after{content:"−"}
+details>div{padding-bottom:14px;font-size:14px}
+
+.crumb{font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.crumb a{color:var(--accent);min-height:36px;display:inline-flex;align-items:center}
+.empty{text-align:center;padding:44px 16px}.empty svg{width:42px;height:42px;color:var(--mute)}
+
+footer{margin-top:28px;border-top:.5px solid var(--line);padding-top:16px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.cols a{display:flex;align-items:center;min-height:40px;color:var(--accent);font-size:14px}
+
+nav{
+  position:fixed;bottom:0;left:0;right:0;justify-content:space-around;gap:0;
+  background:var(--glass);
+  backdrop-filter:saturate(180%) blur(22px);
+  -webkit-backdrop-filter:saturate(180%) blur(22px);
+  border-top:.5px solid var(--line);
+  padding:6px 0 calc(6px + env(safe-area-inset-bottom));
+  z-index:20;
+}
+nav a{
+  flex:1;min-height:46px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:2px;font-size:10px;font-weight:500;color:var(--mute);
+}
+nav a svg{width:23px;height:23px}
+nav a[aria-current]{color:var(--accent);font-weight:600}
+
+
+.cs-fab{
+  position:fixed;right:18px;bottom:calc(96px + env(safe-area-inset-bottom));
+  width:58px;height:58px;border:0;border-radius:50%;
+  display:grid;place-items:center;background:#087cff;color:#fff;
+  box-shadow:0 8px 24px rgba(0,110,255,.38);z-index:40;cursor:pointer;
+}
+.cs-fab svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cs-fab:after{
+  content:"";position:absolute;right:1px;top:1px;width:11px;height:11px;
+  border-radius:50%;background:#22c55e;border:2px solid var(--bg);
+  box-shadow:0 0 0 0 rgba(34,197,94,.65);animation:csPulse 1.35s infinite;
+}
+@keyframes csPulse{0%{box-shadow:0 0 0 0 rgba(34,197,94,.65)}70%{box-shadow:0 0 0 7px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+.cs-panel{
+  position:fixed;right:14px;bottom:calc(164px + env(safe-area-inset-bottom));
+  width:min( min(360px, calc(100vw - 28px)), 360px);height:min(460px, calc(100dvh - 210px));
+  min-height:300px;background:var(--bg-elev);color:var(--text);
+  border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);
+  z-index:39;display:none;overflow:hidden;flex-direction:column;
+}
+.cs-panel.open{display:flex}
+.cs-head{display:flex;align-items:center;gap:10px;padding:13px 14px;background:#087cff;color:white}
+.cs-head strong{font-size:14px;display:block}
+.cs-head small{font-size:11px;opacity:.9}
+.cs-head button{margin-left:auto;background:transparent;color:white;border:0;font-size:23px;min-width:30px;min-height:30px}
+.cs-messages{padding:12px;display:flex;flex-direction:column;gap:9px;overflow:auto;flex:1;font-size:13px}
+.cs-msg{max-width:88%;padding:9px 11px;border-radius:13px;background:var(--btn-gray);align-self:flex-start;white-space:pre-wrap}
+.cs-msg.user{align-self:flex-end;background:#087cff;color:white}
+.cs-compose{display:flex;gap:7px;padding:10px;border-top:1px solid var(--line)}
+.cs-compose input{min-width:0;min-height:40px;font-size:14px;padding:8px 10px}
+.cs-compose button{min-width:42px;border:0;border-radius:11px;background:#087cff;color:#fff}
+@media(max-width:360px){.cs-fab{right:13px;width:54px;height:54px}.cs-panel{right:10px;width:calc(100vw - 20px)}}
+
+#toast{
+  position:fixed;left:16px;right:16px;bottom:calc(82px + env(safe-area-inset-bottom));
+  max-width:340px;margin:auto;
+  background:var(--glass);color:var(--text);border:.5px solid var(--line);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border-radius:999px;padding:10px 18px;text-align:center;display:none;
+  font-size:13px;font-weight:600;box-shadow:var(--shadow);z-index:30;
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* Promo berjalan FRIDAN TOPUP */
+.promo-marquee{
+  width:100%;overflow:hidden;white-space:nowrap;
+  background:#ffeb00;
+  color:#171717;border-bottom:1px solid rgba(0,0,0,.12);
+  box-shadow:0 4px 14px rgba(0,0,0,.18);
+}
+.promo-track{
+  display:flex;width:max-content;align-items:center;
+  animation:fridanPromoScroll 13.5s linear infinite;
+  will-change:transform;
+}
+.promo-group{
+  display:flex;align-items:center;flex:none;
+  padding:10px 0;font-size:13px;font-weight:700;letter-spacing:.01em;
+}
+.promo-group a{color:#ff1010;text-decoration:underline;text-underline-offset:3px;font-weight:900;font-family:Arial,Helvetica,sans-serif;}
+.promo-group a:focus-visible{outline:2px solid #ff1010;outline-offset:3px}
+.promo-track.promo-paused{animation-play-state:paused}
+@keyframes fridanPromoScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.promo-track{animation:none;transform:none}}
+
+
+/* Loading screen bergaya game fantasy battle, terinspirasi nuansa loading game MOBA */
+#fridan-loading{
+  position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;
+  overflow:hidden;background:
+    radial-gradient(ellipse at 50% 42%,rgba(28,100,173,.48),transparent 48%),
+    linear-gradient(145deg,#050b18 0%,#0b1c36 48%,#02050d 100%);
+  color:#fff;font-family:Arial,Helvetica,sans-serif;
+  transition:opacity .65s ease,visibility .65s ease;
+}
+#fridan-loading::before,#fridan-loading::after{
+  content:"";position:absolute;inset:-35%;pointer-events:none;
+  background:conic-gradient(from 0deg,transparent 0 20%,rgba(87,173,255,.08) 25%,transparent 32% 55%,rgba(255,190,76,.07) 62%,transparent 70%);
+  animation:fridan-rays 18s linear infinite;
+}
+#fridan-loading::after{inset:10%;border:1px solid rgba(119,190,255,.14);border-radius:50%;animation:fridan-orbit 12s linear infinite}
+#fridan-loading.loading-hidden{opacity:0;visibility:hidden;pointer-events:none}
+.fridan-load-panel{position:relative;z-index:1;width:min(88vw,440px);text-align:center;padding:34px 22px}
+.fridan-load-logo{
+  display:block;width:min(78vw,310px);height:auto;max-height:310px;object-fit:contain;
+  margin:0 auto 24px;border-radius:12px;
+  filter:drop-shadow(0 0 20px rgba(50,145,255,.42));
+  animation:fridan-logo-glow 2.2s ease-in-out infinite;
+}
+@keyframes fridan-logo-glow{50%{filter:drop-shadow(0 0 30px rgba(50,175,255,.72));transform:scale(1.025)}}
+.fridan-load-kicker{font-size:10px;letter-spacing:5px;color:#9ccfff;margin-bottom:12px}
+.fridan-load-title{font-size:clamp(21px,6vw,30px);font-weight:900;letter-spacing:1.7px;line-height:1.25;
+  color:#f4f7ff;text-shadow:0 2px 14px rgba(70,163,255,.65)}
+.fridan-load-sub{margin-top:11px;font-size:11px;letter-spacing:3px;color:#d6b978}
+.fridan-load-rule{height:3px;width:100%;margin:31px auto 12px;background:rgba(255,255,255,.13);overflow:hidden}
+.fridan-load-progress{height:100%;width:0;background:linear-gradient(90deg,#2678c9,#d8b66d,#fff0b8);box-shadow:0 0 12px #64b8ff;transition:width .18s linear}
+.fridan-load-status{font-size:10px;letter-spacing:2px;color:#a9bfd8}
+.fridan-load-percent{font-size:11px;color:#f4d58d;margin-top:8px;font-weight:700}
+@keyframes fridan-rays{to{transform:rotate(360deg)}}
+@keyframes fridan-orbit{to{transform:rotate(-360deg)}}
+@keyframes fridan-pulse{50%{transform:scale(1.06);box-shadow:0 0 34px rgba(64,160,255,.65),inset 0 0 28px rgba(64,160,255,.25)}}
+@media(prefers-reduced-motion:reduce){#fridan-loading::before,#fridan-loading::after,.fridan-load-emblem{animation:none}}
+
+/* ===== FRIDANAPPMODSTORE / MODERN AURORA REDESIGN ===== */
+:root{
+  --bg:#070b18;--bg-elev:#101a30;--bg-fill:#172541;
+  --glass:rgba(8,15,31,.82);--line:rgba(148,180,230,.16);
+  --text:#f3f7ff;--mute:#9aaac4;--accent:#4c91ff;
+  --accent-hover:#75adff;--accent-soft:rgba(76,145,255,.15);
+  --btn-gray:#172642;--warn:#2a2117;--warn-line:#79582d;
+  --shadow:0 18px 48px rgba(0,0,0,.34);
+}
+:root[data-theme=light]{
+  --bg:#f3f6fc;--bg-elev:#fff;--bg-fill:#e9eff9;
+  --glass:rgba(248,251,255,.86);--line:rgba(50,78,125,.14);
+  --text:#14213a;--mute:#687995;--accent:#246fe5;
+  --accent-hover:#155bc5;--accent-soft:rgba(36,111,229,.11);
+  --btn-gray:#edf2fb;--warn:#fff8e9;--warn-line:#ecd49b;
+  --shadow:0 16px 42px rgba(28,54,100,.10);
+}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{
+  background:radial-gradient(ellipse at 12% 0%,rgba(39,112,229,.18),transparent 34%),
+    radial-gradient(ellipse at 92% 26%,rgba(91,74,214,.13),transparent 32%),var(--bg);
+  letter-spacing:-.012em;
+}
+header{
+  min-height:70px;padding:10px max(16px,calc((100vw - 900px)/2));
+  border-bottom:1px solid var(--line);background:var(--glass);
+  box-shadow:0 8px 30px rgba(0,0,0,.10);
+}
+.brand{font-size:15px;letter-spacing:.015em;gap:11px}
+.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#70c5ff,#2868e8 58%,#654de5);box-shadow:0 7px 22px rgba(44,117,239,.35)}
+.logo svg{width:21px;height:21px}
+.live-clock{border-radius:999px;padding:8px 11px;background:var(--bg-elev);border:1px solid var(--line)}
+.icon-btn{width:40px;height:40px;background:var(--bg-elev);border:1px solid var(--line)}
+main{max-width:760px;padding:22px 18px 34px}
+h1{font-size:clamp(29px,6vw,40px);letter-spacing:-.045em;line-height:1.08}
+h2{font-size:21px;letter-spacing:-.035em;margin-top:27px}
+h3{letter-spacing:-.025em}
+.today-head{margin:6px 0 16px}
+.ios-date{font-size:10px;letter-spacing:.15em;color:var(--accent);font-weight:800}
+.banner,.box,.list-card,.g-card,details,table,.detail-views{
+  background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.012)),var(--bg-elev);
+  border:1px solid var(--line);box-shadow:0 8px 28px rgba(0,0,0,.08);
+}
+:root[data-theme=light] .banner,:root[data-theme=light] .box,:root[data-theme=light] .list-card,:root[data-theme=light] .g-card,:root[data-theme=light] details,:root[data-theme=light] table{background:var(--bg-elev)}
+.banner{border-radius:20px;padding:17px 18px;position:relative;overflow:hidden}
+.banner:after{content:"";position:absolute;width:130px;height:130px;right:-55px;top:-65px;border-radius:50%;background:rgba(67,139,255,.12);filter:blur(2px);pointer-events:none}
+.banner .tag-pill{font-size:10px;letter-spacing:.12em;color:#79b6ff}
+.hero{
+  min-height:220px;padding:76px 21px 21px;border:1px solid rgba(145,190,255,.24);border-radius:26px;
+  background:radial-gradient(circle at 85% 15%,rgba(110,174,255,.48),transparent 28%),
+   radial-gradient(circle at 10% 95%,rgba(111,83,255,.34),transparent 35%),
+   linear-gradient(135deg,#102b55 0%,#123c78 48%,#211c58 100%);
+  box-shadow:0 20px 45px rgba(15,65,145,.24);margin:14px 0 18px;
+}
+.hero:after{content:"";position:absolute;right:-35px;top:15px;width:170px;height:170px;border:1px solid rgba(255,255,255,.12);border-radius:50%;box-shadow:0 0 0 22px rgba(255,255,255,.025),0 0 0 45px rgba(255,255,255,.018);pointer-events:none}
+.hero .tag{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.18);letter-spacing:.13em}
+.hero-logo{width:76px;height:76px;border-radius:21px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14)}
+.hero h1{font-size:25px;letter-spacing:-.04em}
+.hero .btn{border-radius:14px;background:linear-gradient(135deg,#fff,#dceaff);color:#1557bb;box-shadow:0 8px 20px rgba(0,0,0,.15)}
+.hero .ghost{border:1px solid rgba(255,255,255,.2)}
+.list-card{border-radius:22px;padding:7px 16px}
+.row{padding:15px 0;border-bottom:1px solid var(--line);gap:13px}
+.thumb{width:62px;height:62px;border-radius:17px;border:1px solid var(--line);box-shadow:0 5px 15px rgba(0,0,0,.12)}
+.info b{font-size:16px;font-weight:750;letter-spacing:-.025em}
+.get-btn{border-radius:12px;background:rgba(76,145,255,.12);border:1px solid rgba(76,145,255,.18);color:#75adff;padding:0 15px}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;overflow:visible;padding:2px 0 8px}
+.g-card{min-width:0;width:auto;flex:auto;border-radius:20px;padding:14px;gap:10px;transition:transform .2s,border-color .2s,box-shadow .2s}
+.g-card:hover{transform:translateY(-3px);border-color:rgba(89,154,255,.42);box-shadow:0 14px 30px rgba(0,0,0,.16)}
+.g-card .thumb{width:100%;height:auto;aspect-ratio:1.35;max-width:none;border-radius:15px}
+.g-card h3{font-size:14px;line-height:1.35}
+.detail-top{padding:17px;border:1px solid var(--line);border-radius:22px;background:var(--bg-elev);box-shadow:var(--shadow)}
+.detail-logo{border-radius:22px;width:96px;height:96px}
+.stats-strip{background:var(--bg-elev);border:1px solid var(--line);border-radius:18px;padding:15px 4px}
+.stats-strip strong{font-size:15px}
+.search{gap:10px;margin:15px 0 12px}
+.search input{min-height:54px;border-radius:16px;background:var(--bg-elev);border:1px solid var(--line);padding:12px 16px}
+.search button{min-width:54px;min-height:54px;border-radius:16px;background:linear-gradient(135deg,#58a5ff,#2868e8);box-shadow:0 8px 20px rgba(39,112,229,.25)}
+.filters{gap:8px;margin:12px 0 16px}
+.filters button{border-radius:999px;min-height:38px;padding:0 16px;background:var(--bg-elev);border:1px solid var(--line)}
+.filters button[aria-pressed=true]{background:linear-gradient(135deg,#55a4ff,#2869e8);box-shadow:0 6px 18px rgba(39,112,229,.22)}
+button,.btn{border-radius:14px;background:linear-gradient(135deg,#55a4ff,#2869e8);box-shadow:0 7px 18px rgba(39,112,229,.18)}
+button.ghost,.ghost{background:var(--btn-gray);color:var(--accent);border:1px solid var(--line);box-shadow:none}
+.wide{border-radius:15px}
+input,select,textarea{border-radius:14px;border:1px solid var(--line);background:var(--bg-elev)}
+footer{margin-top:34px;padding:22px 4px 8px;border-top:1px solid var(--line)}
+footer>b{font-size:17px;letter-spacing:-.025em}
+.cols{gap:5px 16px}
+.cols a{font-weight:600;min-height:42px}
+nav{
+  left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));
+  width:min( calc(100% - 24px), 730px);border:1px solid rgba(148,180,230,.22);
+  border-radius:23px;padding:7px 8px calc(7px + env(safe-area-inset-bottom));
+  background:rgba(7,15,31,.88);box-shadow:0 16px 42px rgba(0,0,0,.38);
+  backdrop-filter:blur(24px) saturate(170%);-webkit-backdrop-filter:blur(24px) saturate(170%);
+}
+:root[data-theme=light] nav{background:rgba(250,252,255,.9);box-shadow:0 12px 35px rgba(30,60,110,.16)}
+nav a{min-height:50px;border-radius:15px;font-size:10px;font-weight:650;gap:3px;transition:background .2s,color .2s}
+nav a svg{width:22px;height:22px}
+nav a[aria-current]{color:#8fc0ff;background:rgba(57,127,236,.18)}
+:root[data-theme=light] nav a[aria-current]{color:#1c64d4;background:rgba(36,111,229,.1)}
+.cs-fab{right:max(18px,calc((100vw - 760px)/2));bottom:calc(91px + env(safe-area-inset-bottom));width:60px;height:60px;background:linear-gradient(145deg,#5db2ff,#1769e8);box-shadow:0 10px 28px rgba(31,111,231,.42);border:1px solid rgba(255,255,255,.25)}
+.cs-panel{border-radius:22px;border:1px solid var(--line);box-shadow:0 22px 60px rgba(0,0,0,.35)}
+.cs-head{background:linear-gradient(120deg,#277ce9,#514bd5)}
+#toast{border-radius:15px;border:1px solid var(--line);background:var(--bg-elev)}
+.promo-marquee{background:linear-gradient(90deg,#10264a,#142e5c,#17234b);color:#dceaff;border-bottom:1px solid rgba(112,166,255,.2);box-shadow:0 7px 20px rgba(0,0,0,.14)}
+.promo-group{padding:11px 0;font-size:12px;letter-spacing:.01em}
+.promo-group a{color:#ff718d;text-decoration-thickness:1.5px;text-underline-offset:4px}
+.live-donate-bar{border-radius:16px}
+@media(min-width:620px){main{padding-top:30px}.gallery{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{padding:86px 26px 24px}}
+@media(max-width:390px){header{padding:8px 11px}.brand{font-size:12px;gap:7px}.logo{width:37px;height:37px}.header-acts{gap:6px}.live-clock{font-size:10px;padding:7px}.gallery{gap:9px}.g-card{padding:10px}.thumb{width:56px;height:56px}.get-btn{min-width:66px;padding:0 10px;font-size:11px}main{padding-left:14px;padding-right:14px}}
+@media(prefers-reduced-motion:reduce){.g-card{transition:none}}
+/* ===== END REDESIGN ===== */
+
+</style></head><body>
+
+<div id="fridan-loading" role="status" aria-live="polite" aria-label="Memuat aplikasi">
+  <div class="fridan-load-panel">
+    <img class="fridan-load-logo" src="data:image/webp;base64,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" alt="FRIDAN MODDEDAPK">
+    <div class="fridan-load-kicker">WELCOME TO</div>
+    <div class="fridan-load-title">TEMPATNYA APLIKASI MOD</div>
+    <div class="fridan-load-sub">FRIDAN APP MOD STORE</div>
+    <div class="fridan-load-rule"><div class="fridan-load-progress" id="fridan-load-progress"></div></div>
+    <div class="fridan-load-status" id="fridan-load-status">MENYIAPKAN APLIKASI...</div>
+    <div class="fridan-load-percent" id="fridan-load-percent">0%</div>
+  </div>
+</div>
+
+<header>
+  <a class="brand" href="#/"><span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg></span><span>FRIDAN<span>APPMODSTORE</span></span></a>
+  <div class="header-acts">
+    <span class="status-dot" title="Online" aria-label="Status online"></span>
+    <span class="live-clock" id="jam-wib" aria-label="Jam live WIB">00:00:00 <small>WIB</small></span>
+    <button id="tema" class="icon-btn" aria-label="Ganti mode gelap/terang"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+  </div>
+</header>
+<div class="promo-marquee" role="region" aria-label="Promo FRIDAN TOPUP">
+  <div class="promo-track">
+    <div class="promo-group">
+      <span>✨ Buat kalian yang mau topup murah, cepat, dan aman langsung aja klik link ini&nbsp; </span>
+      <a href="https://fridantopup.fireflazz.com" target="_blank" rel="noopener noreferrer">https://fridantopup.fireflazz.com</a>
+      <span>&nbsp; karena di sana selalu ada promo! 🔥&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+    </div>
+    <div class="promo-group" aria-hidden="true">
+      <span>✨ Buat kalian yang mau topup murah, cepat, dan aman langsung aja klik link ini&nbsp; </span>
+      <a href="https://fridantopup.fireflazz.com" tabindex="-1" aria-hidden="true">https://fridantopup.fireflazz.com</a>
+      <span>&nbsp; karena di sana selalu ada promo! 🔥&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+    </div>
+  </div>
+</div>
+
+<main id="app" tabindex="-1"></main>
+<div id="toast" role="status" aria-live="polite"></div>
+<a class="cs-fab" id="cs-open"
+   href="https://wa.me/6283877339931?text=Halo%2C%20saya%20ingin%20menghubungi%20CS%20FRIDANAPPMODSTORE."
+   target="_blank" rel="noopener noreferrer"
+   aria-label="Chat WhatsApp CS FRIDANAPPMODSTORE">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5 8 8 0 0 1-3.4-.75L4 20l1.2-4.1A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8 11.5h.01M12 11.5h.01M16 11.5h.01"/></svg>
+</a>
+<nav aria-label="Menu utama"></nav>
+
+<script>
+/* ============ BAGIAN YANG ANDA UBAH ============ */
+const KONTAK = "email:fridanmarketstore@gmail.com";
+const WHATSAPP = "6283877339931"; // Format internasional tanpa 0 di depan
+const WHATSAPP_TAMPIL = "+6283877339931";
+
+/* Hanya isi dengan APK buatan sendiri, mod aplikasi open-source, atau mod berizin.
+   url    : tautan unduh langsung (kosong = tombol unduh nonaktif)
+   ikon   : tautan gambar logo (URL https:// atau nama file lokal misal "logo-spotify.png")
+            kosongkan "" jika ingin memakai huruf awal otomatis
+   sha256 : hasil perintah  sha256sum namafile.apk                              */
+const APK = [
+ {id:"spotify", toko:true, nama:"SpotifyPremium", versi:"9.1.82.2161", ukuran:"50MB", kategori:"Musik", jenis:"Versi Terbaru", tanggal:"2026-12-28",
+  ikon:"https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Spotify_logo_without_text.svg/120px-Spotify_logo_without_text.svg.png",
+  url:"https://www.mediafire.com/file/o7heaokm02h345v/base.7z/file",
+  keuntungan:"Dengarkan Musik Sepuasnya Tanpa Iklan"},
+ {id:"moviebox", toko:true, nama:"MovieboxPremium", versi:"4.0.05.1217.02", ukuran:"80MB", kategori:"Film", jenis:"Versi Terbaru", tanggal:"2026-12-29",
+  ikon:"https://raw.githubusercontent.com/fridanstoree-cpu/fridan-apk/main/moviebox-icon.jpg",
+  url:"https://www.mediafire.com/file/nblo64h6xkuvwx2/MovieBox+PREMIUM.apk/file",
+  keuntungan:"Menonton Seluruh Film Bioskop Terlengkap Dan Bebas Iklan"},
+ {id:"melolo", toko:true, nama:"Melolo-Drama Pendek", versi:"5.5.9", ukuran:"170MB", kategori:"Drama", jenis:"Menunggu Update", tanggal:"2026-12-29",
+  ikon:"https://raw.githubusercontent.com/fridanstoree-cpu/fridan-apk/main/melolo-icon.jpg",
+  url:"https://www.mediafire.com/file/kupryytnw36cya7/Melolo+v5.5.9+-+Premium.apk/file",
+  keuntungan:"Menonton Drama Secara Bebas Tanpa Harus TopUp"},
+ {id:"onthellife", toko:true, nama:"Onthel Life: Street Bike", versi:"0.1.6", ukuran:"340MB", kategori:"Game", jenis:"Menunggu Update", tanggal:"2026-12-29",
+  ikon:"https://raw.githubusercontent.com/fridanstoree-cpu/fridan-apk/main/onthellifesimulator.jpg",
+  url:"https://www.mediafire.com/file/qi04rzl7eihbkk8/OnthelLifeLatest.apk/file",
+  keuntungan:"Koin dan Diamond tidak terbatas"},
+ {id:"dola-ai", toko:true, nama:"Dola AI", versi:"11.4.0", ukuran:"101MB", kategori:"AI", jenis:"Baru Dirilis", tanggal:"2027-01-01",
+  ikon:"https://raw.githubusercontent.com/fridanstoree-cpu/fridan-apk/main/Dola.jpg",
+  url:"https://www.mediafire.com/file/kfk0073kazu3nvv/Dola+Premium+v11.4.0+Mod.apk/file",
+  keuntungan:"Kredit tidak akan habis"},
+];
+/* ============ AKHIR BAGIAN UBAH ============ */
+
+/* Penghitung kunjungan per aplikasi.
+   Catatan: tanpa database/API bersama, angka tersimpan per browser/perangkat. */
+const VIEW_KEY = "fridan_apk_views_v1";
+function bacaViews(){
+  try { return JSON.parse(localStorage.getItem(VIEW_KEY) || "{}"); }
+  catch { return {}; }
+}
+function tambahView(id){
+  const data = bacaViews();
+  data[id] = (Number(data[id]) || 0) + 1;
+  try { localStorage.setItem(VIEW_KEY, JSON.stringify(data)); } catch {}
+  return data[id];
+}
+function jumlahView(id){ return Number(bacaViews()[id]) || 0; }
+const ikonMata = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>';
+
+const $ = s => document.querySelector(s);
+const app = $("#app");
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ikon = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+const I = {
+  rumah:"M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z",
+  grid:"M4 4h6.5v6.5H4zM13.5 4H20v6.5h-6.5zM4 13.5h6.5V20H4zM13.5 13.5H20V20h-6.5z",
+  buku:"M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1zM12 6v14",
+  surat:"M3 6h18v12H3zM3 7l9 7 9-7",
+  cari:"M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4",
+  salin:"M12 3v12m-4-4 4-4 4 4M5 17v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2",
+  panah:"M9 5l7 7-7 7",
+  baru:"M12 3v6l4 2M12 3a9 9 0 1 0 9 9",
+  awas:"M12 4 2 20h20zM12 10v4m0 3v.01",
+  wa:"M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"
+};
+const warna = ["#007aff","#5856d6","#34c759"];
+const imgLogo = (a, cls) => {
+  const bg = warna[APK.indexOf(a)%3];
+  const fallback = esc(a.nama[0]);
+  if(a.ikon){
+    return `<div class="${cls}" style="background:${bg}" role="img" aria-label="Ikon ${esc(a.nama)}"><img src="${esc(a.ikon)}" alt="Logo ${esc(a.nama)}" onerror="this.parentElement.textContent='${fallback}'"></div>`;
+  }
+  return `<div class="${cls}" style="background:${bg}" role="img" aria-label="Ikon ${esc(a.nama)}">${fallback}</div>`;
+};
+const thumb = a => imgLogo(a, "thumb");
+const heroLogo = a => imgLogo(a, "hero-logo");
+const detailLogo = a => imgLogo(a, "detail-logo");
+const baris = a => `<article class="row">${thumb(a)}<div class="info"><b>${esc(a.nama)}</b><span class="meta">${esc(a.kategori)} • ${a.toko?esc(a.jenis):esc(a.ukuran)}</span><span class="view-count">${ikonMata}<span>${jumlahView(a.id).toLocaleString("id-ID")} kali dilihat</span></span></div><a class="get-btn" href="#/detail/${a.id}" aria-label="Buka ${esc(a.nama)}">LIHAT</a></article>`;
+const judul = (i,t,link) => `<div class="head"><h2>${t}</h2>${link?`<a href="#/katalog">Lihat Semua</a>`:""}</div>`;
+const terbaru = () => [...APK].sort((a,b)=>b.tanggal.localeCompare(a.tanggal));
+const kosong = (t,p,tombol) => `<div class="empty">${ikon(I.cari)}<h3>${t}</h3><p class="mute">${p}</p>${tombol}</div>`;
+const footer = `<footer><b>FRIDANAPPMODSTORE</b><p class="meta" style="margin-top:4px">Dilarang menjualkan mod ini. Jika ada pelanggaran, segera laporkan melalui menu Kontak.</p><div class="cols"><a href="#/">Hari Ini</a><a href="#/katalog">Aplikasi</a><a href="#/panduan">Panduan & FAQ</a><a href="#/kontak">Kontak & Laporan</a></div></footer>`;
+
+let cari = "", kat = "Semua";
+
+function beranda(){
+  const [u,...sisa] = terbaru();
+  const hariIni = new Date().toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long"}).toUpperCase();
+  return `<div class="ios-date">${hariIni}</div>
+  <div class="today-head">
+    <h1>Hari Ini</h1>
+    <a class="donate-pill" href="https://saweria.co/dannmoddedapkfree" target="_blank" rel="noopener noreferrer" aria-label="Donate Admin Seikhlasnya">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.35-9.5-8.5C.7 9.4 2.4 5.5 6.2 5.5c2 0 3.4 1.1 4.3 2.3.9-1.2 2.3-2.3 4.3-2.3 3.8 0 5.5 3.9 3.7 7-2.5 4.15-9.5 8.5-9.5 8.5z"/></svg>
+      <span>Donate Admin</span>
+    </a>
+  </div>
+  <div id="live-donate-bar" class="live-donate-bar" role="status" aria-live="polite">
+    <span class="live-donate-badge">LIVE</span>
+    <div class="live-donate-content">
+      <div class="live-donate-top">
+        <strong id="ld-nama">-</strong>
+        <span>barusan donate</span>
+        <span class="live-donate-amount" id="ld-nominal">Rp 0</span>
+      </div>
+      <div class="live-donate-msg" id="ld-pesan"></div>
+      <div class="live-donate-timer" id="ld-timer">Berakhir dalam 03:00:00</div>
+    </div>
+    <button class="live-donate-close" id="ld-close" type="button" aria-label="Sembunyikan pesan donasi">×</button>
+  </div>
+  <div class="banner">
+    <span class="tag-pill">Info Pengembang</span>
+    <h3>Web Ini Masih Dalam Tahap Pengembangan</h3>
+    <p class="meta" style="margin:0">APK sudah pasti dijamin aman ya bosqu 😎. Klik aplikasi yang ingin diunduh langsung No Ads🤑.</p>
+  </div>
+  ${u?`<section class="hero">
+    <span class="tag">Unggulan</span>
+    <div class="hero-head">
+      ${heroLogo(u)}
+      <div class="hero-info">
+        <h1>${esc(u.nama)}</h1>
+        <div class="hero-sub">${u.toko?"Versi Terbaru": "v"+esc(u.versi)} • ${esc(u.ukuran)} • ${esc(u.kategori)}</div>
+      </div>
+    </div>
+    <div class="acts">
+      <a class="btn" href="#/detail/${u.id}">Dapatkan</a>
+      <button class="ghost" data-salin="${u.id}" aria-label="Bagikan tautan">${ikon(I.salin)}</button>
+    </div>
+  </section>`:""}
+  ${sisa.length?judul("baru","Baru Diperbarui",1)+`<div class="list-card">${sisa.map(baris).join("")}</div>`:""}
+  ${judul("grid","Jelajahi Aplikasi",1)}
+  <div class="gallery">${APK.map(a=>`<a class="g-card" href="#/detail/${a.id}">${thumb(a)}<div><h3>${esc(a.nama)}</h3><span class="meta">${esc(a.jenis)}</span><span class="view-count">${ikonMata}<span>${jumlahView(a.id).toLocaleString("id-ID")} kali dilihat</span></span></div></a>`).join("")}</div>`;
+}
+
+function katalog(){
+  const kats = ["Semua",...new Set(APK.map(a=>a.kategori))];
+  return `<h1>Aplikasi</h1>
+  <form class="search" id="f" role="search">
+    <input id="q" type="search" placeholder="Cari aplikasi atau versi" aria-label="Cari nama atau versi" value="${esc(cari)}">
+    <button aria-label="Cari">${ikon(I.cari)}</button>
+  </form>
+  <div class="filters" role="group" aria-label="Filter kategori">${kats.map(k=>`<button data-kat="${esc(k)}" aria-pressed="${k===kat}">${esc(k)}</button>`).join("")}</div>
+  <p class="meta" id="jumlah" role="status"></p>
+  <div id="hasil"></div>`;
+}
+function saring(){
+  const q = cari.trim().toLowerCase().replace(/^v(?=\d)/,"");
+  const h = terbaru().filter(a => (kat==="Semua"||a.kategori===kat) && (a.nama+" "+a.versi).toLowerCase().includes(q));
+  $("#jumlah").textContent = h.length + " aplikasi tersedia";
+  $("#hasil").innerHTML = h.length ? `<div class="list-card">${h.map(baris).join("")}</div>` : kosong("Tidak ditemukan","Coba nama, versi, atau kategori lain.",`<button data-reset>Atur ulang pencarian</button>`);
+}
+
+function detail(id){
+  const a = APK.find(x=>x.id===id);
+  if(a) tambahView(a.id);
+  if(!a) return kosong("Aplikasi tidak ditemukan","Tautan mungkin sudah berubah.",`<a class="btn" href="#/katalog">Buka Aplikasi</a>`);
+  const strip = `<div class="stats-strip">
+    <div><span>Versi</span><strong>${esc(a.versi)}</strong></div>
+    <div><span>Ukuran</span><strong>${esc(a.ukuran)}</strong></div>
+    <div><span>Kategori</span><strong>${esc(a.kategori)}</strong></div>
+  </div>`;
+  const head = `<div class="crumb"><a href="#/">‹ Hari Ini</a></div>
+  <div class="detail-top">
+    ${detailLogo(a)}
+    <div class="detail-meta">
+      <h1>${esc(a.nama)}</h1>
+      <div class="meta">${esc(a.jenis)}</div>
+      <div class="detail-acts">
+        ${a.url?`<a class="btn" href="${esc(a.url)}" rel="noopener">UNDUH</a>`:`<button disabled>BELUM ADA</button>`}
+        <button class="ghost" data-salin="${a.id}" aria-label="Bagikan tautan">${ikon(I.salin)}</button>
+      </div>
+    </div>
+  </div>${strip}<div class="detail-views">${ikonMata}<span>Total dilihat:</span><strong>${jumlahView(a.id).toLocaleString("id-ID")}</strong><span>kali</span></div>`;
+
+  if(a.toko) return `${head}
+  <h2>Deskripsi</h2>
+  <div class="box"><p style="margin:0">${esc(a.deskripsi || a.manfaat || "")}</p></div>`;
+
+  const lain = APK.filter(x=>x!==a).slice(0,2);
+  return `${head}
+  <h2>Checksum SHA-256</h2>
+  ${a.sha256?`<code class="hash">${esc(a.sha256)}</code><button class="ghost wide" data-hash="${a.id}">${ikon(I.salin)}Salin Checksum</button>`:`<div class="box mute">Belum diisi. Jangan pasang berkas yang tidak punya checksum.</div>`}
+  <h2>Deskripsi</h2><div class="box"><p style="margin:0">${esc(a.deskripsi || a.manfaat || "")}</p></div>
+  <h2>Catatan Perubahan</h2><div class="box"><ul>${(a.ubah||[]).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+  <h2>Catatan Penting</h2><div class="box warn"><ul><li>Tanda tangan APK ini berbeda dari versi resmi, jadi tidak bisa menimpanya. Cadangkan data sebelum menghapus versi resmi.</li><li>Kalau gagal, matikan Play Protect di Play Store. Jika ada yang menjualkan file ini, laporkan kepada kami.</li><li>Jangan masuk dengan akun utama. Aplikasi modifikasi bisa melanggar ketentuan layanan dan membuat akun diblokir.</li></ul></div>
+  <h2>Izin yang Diminta</h2><div class="box"><ul>${(a.izin||[]).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+  <h2>Informasi</h2><table>${[["Versi",a.versi],["Ukuran",a.ukuran],["Android",a.android||"-"],["Kategori",a.kategori],["Diperbarui",new Date(a.tanggal+"T00:00").toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"})],["Nama paket",a.paket||"-"],["Lisensi",a.lisensi||"-"]].map(([k,v])=>`<tr><td>${k}</td><td>${esc(v)}</td></tr>`).join("")}<tr><td>Kode sumber</td><td>${a.sumber?`<a style="color:var(--accent)" href="${esc(a.sumber)}" rel="noopener">Buka sumber</a>`:"Belum dicantumkan"}</td></tr></table>
+  ${lain.length?"<h2>Mungkin Anda Suka</h2><div class='list-card'>"+lain.map(baris).join("")+"</div>":""}`;
+}
+
+const tanya = [
+ ["Bagaimana cara memasang APK?","<ol><li>Unduh berkas dan tunggu sampai selesai.</li><li>Cocokkan checksum (lihat di bawah).</li><li>Buka berkas. Jika diminta, izinkan <b>Instal aplikasi tidak dikenal</b> hanya untuk peramban atau pengelola berkas yang dipakai.</li><li>Ketuk <b>Instal</b>.</li><li>Matikan lagi izin tadi setelah selesai.</li></ol><p class='meta'>Nama menu bisa berbeda di tiap merek HP.</p>"],
+ ["Bagaimana mengecek checksum?","<p>Di Termux: <code>sha256sum nama-berkas.apk</code></p><p>Di Windows: <code>certutil -hashfile nama-berkas.apk SHA256</code></p><p>Hasilnya harus sama persis dengan yang tertera. Jika beda, hapus berkasnya.</p>"],
+ ["Mengapa muncul \"Aplikasi tidak terpasang\"?","<p>Penyebab umum: versi resmi dengan nama paket sama masih terpasang (tanda tangan berbeda), versi Android terlalu lama, ruang penyimpanan penuh, atau unduhan tidak utuh.</p><p>Menghapus versi lama akan menghapus datanya. Cadangkan dulu.</p>"],
+ ["Play Protect memberi peringatan. Apa yang harus dilakukan?","<p>Jangan pasang dan jangan matikan Play Protect. Hapus berkas, lalu laporkan lewat halaman Kontak.</p>"],
+ ["Apakah akun saya aman?","<p>Ya Jelas Aman Dong 😎. Hindari masuk dengan akun utama yaa guys, jangan beri izin yang tidak perlu (SMS, aksesibilitas, kontak), dan ganti kata sandi jika curiga.</p>"],
+];
+const panduan = () => `<h1>Panduan & FAQ</h1><div class="box warn">APK dari luar toko resmi dipasang atas risiko Anda sendiri.</div>${tanya.map(([q,j],i)=>`<details${i?"":" open"}><summary>${q}</summary><div>${j}</div></details>`).join("")}`;
+
+const kontak = () => `<h1>Kontak</h1>
+<div class="box" style="margin-bottom:16px">
+  <h3 style="display:flex;align-items:center;gap:8px;color:var(--accent)">${ikon(I.wa)}WhatsApp Resmi</h3>
+  <p class="meta" style="margin:6px 0 14px">Hubungi kontak tersebut apabila ada pembaruan pada aplikasi ataupun ada yang melanggar.</p>
+  <a class="btn wide" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Halo, saya ingin menghubungi terkait pembaruan aplikasi atau laporan pelanggaran.")}" target="_blank" rel="noopener">${ikon(I.wa)}Chat WhatsApp (${WHATSAPP_TAMPIL})</a>
+</div>
+<h2>Kirim Email</h2>
+<div class="box">
+  <form id="k">
+    <label for="jenis" style="margin-top:0">Keperluan</label>
+    <select id="jenis"><option>Laporan berkas bermasalah</option><option>Permintaan pembaruan</option><option>Klaim hak cipta / penghapusan</option><option>Lainnya</option></select>
+    <label for="pesan">Pesan</label>
+    <textarea id="pesan" rows="5" required placeholder="Tulis pesan Anda di sini..."></textarea>
+    <button class="btn ghost wide" style="margin-top:14px">Buka Aplikasi Email</button>
+  </form>
+  <p class="meta" style="margin:12px 0 0">Atau kirim langsung ke ${esc(KONTAK)}</p>
+</div>`;
+
+
+/* ============ LIVE DONATE BAR (EXPIRE 3 JAM) ============ */
+const DONATE_KEY = "fridan_live_donate_v1";
+const DONATE_TTL_MS = 3 * 60 * 60 * 1000; // 3 jam
+
+function simpanDonate(nama, nominal, pesan){
+  const data = {
+    nama: String(nama || "Anonim").trim() || "Anonim",
+    nominal: String(nominal || "Rp 10.000").trim() || "Rp 10.000",
+    pesan: String(pesan || "Semangat terus admin!").trim() || "Semangat terus admin!",
+    expiresAt: Date.now() + DONATE_TTL_MS
+  };
+  try { localStorage.setItem(DONATE_KEY, JSON.stringify(data)); } catch {}
+  perbaruiLiveDonateBar();
+  return data;
+}
+
+function bacaDonateAktif(){
+  try {
+    const raw = localStorage.getItem(DONATE_KEY);
+    if(!raw) return null;
+    const d = JSON.parse(raw);
+    if(!d || !d.expiresAt || Date.now() >= d.expiresAt){
+      localStorage.removeItem(DONATE_KEY);
+      return null;
+    }
+    return d;
+  } catch { return null; }
+}
+
+function formatSisaWaktu(ms){
+  const total = Math.max(0, Math.floor(ms / 1000));
+  const j = String(Math.floor(total / 3600)).padStart(2, "0");
+  const m = String(Math.floor((total % 3600) / 60)).padStart(2, "0");
+  const d = String(total % 60).padStart(2, "0");
+  return `${j}:${m}:${d}`;
+}
+
+function perbaruiLiveDonateBar(){
+  const bar = document.getElementById("live-donate-bar");
+  const statusEl = document.getElementById("ld-live-status");
+  const d = bacaDonateAktif();
+  if(!bar){
+    if(statusEl){
+      statusEl.innerHTML = d
+        ? `Pesan aktif: <b>${esc(d.nama)}</b> (${esc(d.nominal)}) — "${esc(d.pesan)}" • Berakhir dalam <b>${formatSisaWaktu(d.expiresAt - Date.now())}</b>`
+        : "Belum ada pesan donasi aktif saat ini.";
+    }
+    return;
+  }
+  if(!d){
+    bar.classList.remove("show");
+    return;
+  }
+  const sisa = d.expiresAt - Date.now();
+  $("#ld-nama").textContent = d.nama;
+  $("#ld-nominal").textContent = d.nominal;
+  $("#ld-pesan").textContent = `"${d.pesan}"`;
+  $("#ld-timer").textContent = `Berakhir dalam ${formatSisaWaktu(sisa)} (otomatis hilang setelah 3 jam)`;
+  bar.classList.add("show");
+}
+
+function liveDonate(){
+  const aktif = bacaDonateAktif();
+  return `<h1>Live Donate</h1>
+  <div class="box">
+    <h3 style="color:#ff9f0a;margin-bottom:6px">Tampilkan Pesan di Bar Atas</h3>
+    <p class="meta" style="margin:0 0 12px">Setiap pesan donasi yang masuk akan langsung muncul di bar atas halaman <b>Hari Ini</b> dan otomatis berakhir <b>3 jam</b> setelah muncul.</p>
+    <a class="btn wide" style="background:linear-gradient(135deg,#ff9f0a 0%,#ff6b00 100%)" href="https://saweria.co/dannmoddedapkfree" target="_blank" rel="noopener noreferrer">Donate via Saweria (Seikhlasnya)</a>
+  </div>
+  <div class="box">
+    <h3 style="margin-bottom:6px">Status Pesan Aktif</h3>
+    <p class="meta" id="ld-live-status" style="margin:0">${aktif ? `Pesan aktif: <b>${esc(aktif.nama)}</b> (${esc(aktif.nominal)}) — "${esc(aktif.pesan)}" • Berakhir dalam <b>${formatSisaWaktu(aktif.expiresAt - Date.now())}</b>` : "Belum ada pesan donasi aktif saat ini."}</p>
+  </div>
+  <h2>Simulasi / Kirim Pesan Live</h2>
+  <div class="box">
+    <form id="form-live-donate">
+      <label for="dn-nama" style="margin-top:0">Nama Donatur</label>
+      <input id="dn-nama" placeholder="Contoh: Budi" required>
+      <label for="dn-nominal">Nominal</label>
+      <input id="dn-nominal" placeholder="Contoh: Rp 10.000" value="Rp 10.000" required>
+      <label for="dn-pesan">Pesan untuk Admin</label>
+      <textarea id="dn-pesan" rows="3" placeholder="Semangat terus bikin mod gratis!" required></textarea>
+      <button class="btn wide" type="submit" style="margin-top:14px">Tampilkan di Bar Live (3 Jam)</button>
+    </form>
+  </div>`;
+}
+
+document.addEventListener("click", e => {
+  if(e.target && e.target.id === "ld-close"){
+    try { localStorage.removeItem(DONATE_KEY); } catch {}
+    perbaruiLiveDonateBar();
+    info("Pesan donasi disembunyikan");
+  }
+});
+
+// Sinkron antar tab browser secara langsung
+window.addEventListener("storage", e => {
+  if(e.key === DONATE_KEY) perbaruiLiveDonateBar();
+});
+
+setInterval(perbaruiLiveDonateBar, 1000);
+/* ============ AKHIR LIVE DONATE ============ */
+
+function render(){
+  const [hal,id] = location.hash.replace(/^#\/?/,"").split("/");
+  const halaman = {live:liveDonate,katalog,panduan,kontak,detail:()=>detail(id)}[hal] || beranda;
+  app.innerHTML = halaman() + footer;
+  if(hal==="katalog"){ saring(); $("#q").oninput = e => {cari=e.target.value; saring()}; $("#f").onsubmit = e => {e.preventDefault(); $("#q").blur()}; }
+  if(hal==="kontak") $("#k").onsubmit = e => {e.preventDefault(); location.href=`mailto:${KONTAK}?subject=${encodeURIComponent($("#jenis").value)}&body=${encodeURIComponent($("#pesan").value)}`};
+  if(hal==="live"){
+    $("#form-live-donate").onsubmit = e => {
+      e.preventDefault();
+      simpanDonate($("#dn-nama").value, $("#dn-nominal").value, $("#dn-pesan").value);
+      info("Pesan donasi tampil di bar selama 3 jam!");
+      location.hash = "#/";
+    };
+  }
+  perbaruiLiveDonateBar();
+  const aktif = hal==="detail" ? "katalog" : (["live","katalog","panduan","kontak"].includes(hal)?hal:"");
+  $("nav").innerHTML = [["","rumah","Beranda"],["live","wa","Live Donate"],["katalog","grid","Aplikasi"],["panduan","buku","Panduan"],["kontak","surat","Kontak"]].map(([p,i,t])=>`<a href="#/${p}"${p===aktif?' aria-current="page"':""}>${ikon(I[i])}${t}</a>`).join("");
+  const h = app.querySelector("h1"); document.title = (hal && h ? h.textContent+" | " : "") + "FRIDANAPPMODSTORE";
+  scrollTo(0,0);
+}
+
+let jeda;
+function info(t){ const el=$("#toast"); el.textContent=t; el.style.display="block"; clearTimeout(jeda); jeda=setTimeout(()=>el.style.display="none",2500); }
+async function salin(teks,pesan){
+  try{ await navigator.clipboard.writeText(teks); info(pesan); }
+  catch{ prompt("Salin manual:",teks); }
+}
+
+document.addEventListener("click",e=>{
+  const b = e.target.closest("button"); if(!b) return;
+  const d = b.dataset;
+  if(d.salin){ const a=APK.find(x=>x.id===d.salin); salin(a.url ? new URL(a.url,location.href).href : location.href.split("#")[0]+"#/detail/"+a.id, a.url?"Tautan unduhan disalin":"Tautan halaman disalin"); }
+  if(d.hash) salin(APK.find(x=>x.id===d.hash).sha256,"Checksum disalin");
+  if(d.kat){ kat=d.kat; app.querySelectorAll("[data-kat]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.kat===kat)); saring(); }
+  if("reset" in d){ cari=""; kat="Semua"; render(); }
+});
+
+// Saat link promo ditekan, hentikan sebentar lalu lanjutkan gerakan setelah 0,5 detik.
+document.querySelectorAll(".promo-group a:not([aria-hidden='true'])").forEach(link=>{
+  link.addEventListener("click",()=>{
+    const track=document.querySelector(".promo-track");
+    if(!track) return;
+    track.classList.add("promo-paused");
+    setTimeout(()=>track.classList.remove("promo-paused"),500);
+  });
+});
+// Kecepatan normal 2x; saat teks link terlihat, perlambat ke 1,5x.
+const promoMarquee=document.querySelector(".promo-marquee");
+const promoTrack=document.querySelector(".promo-track");
+const promoLink=document.querySelector(".promo-group a:not([aria-hidden='true'])");
+function aturKecepatanPromo(){
+  if(!promoMarquee || !promoTrack || !promoLink) return;
+  const anim=promoTrack.getAnimations()[0];
+  if(!anim) return;
+  const area=promoMarquee.getBoundingClientRect();
+  const link=promoLink.getBoundingClientRect();
+  const linkTerlihat=link.right>area.left && link.left<area.right;
+  anim.playbackRate=linkTerlihat ? 0.75 : 1;
+  requestAnimationFrame(aturKecepatanPromo);
+}
+requestAnimationFrame(aturKecepatanPromo);
+
+// Jam live mengikuti zona waktu Indonesia Barat (WIB / Asia-Jakarta).
+function perbaruiJamWIB(){
+  const el = document.getElementById("jam-wib");
+  if(!el) return;
+  const jam = new Intl.DateTimeFormat("id-ID", {
+    timeZone:"Asia/Jakarta", hour:"2-digit", minute:"2-digit", second:"2-digit",
+    hourCycle:"h23"
+  }).format(new Date());
+  el.innerHTML = `${jam} <small>WIB</small>`;
+}
+perbaruiJamWIB();
+setInterval(perbaruiJamWIB, 250);
+
+// Tombol CS mengarah langsung ke WhatsApp admin melalui tautan wa.me.
+const root = document.documentElement;
+let tema; try{ tema=localStorage.getItem("tema") }catch{}
+root.dataset.theme = tema || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+$("#tema").onclick = () => { root.dataset.theme = root.dataset.theme==="light"?"dark":"light"; try{localStorage.setItem("tema",root.dataset.theme)}catch{} };
+addEventListener("hashchange",()=>{render(); app.focus({preventScroll:true})});
+render();
+
+// Loading screen: tampil saat halaman dibuka, lalu menghilang setelah siap.
+(function(){
+  const screen=document.getElementById("fridan-loading");
+  const bar=document.getElementById("fridan-load-progress");
+  const pct=document.getElementById("fridan-load-percent");
+  const status=document.getElementById("fridan-load-status");
+  if(!screen || !bar || !pct) return;
+  let progress=0;
+  let finishStarted=false;
+  const started=Date.now();
+  const timer=setInterval(()=>{
+    progress=Math.min(92,progress+Math.max(1,(92-progress)*0.085));
+    bar.style.width=progress+"%";
+    pct.textContent=Math.floor(progress)+"%";
+    if(progress>35) status.textContent="MEMUAT KONTEN...";
+    if(progress>72) status.textContent="HAMPIR SELESAI...";
+  },90);
+  function finishLoading(){
+    if(finishStarted) return;
+    finishStarted=true;
+    const wait=Math.max(0,3900-(Date.now()-started));
+    setTimeout(()=>{
+      clearInterval(timer);
+      bar.style.width="100%";pct.textContent="100%";status.textContent="SIAP!";
+      setTimeout(()=>screen.classList.add("loading-hidden"),280);
+      setTimeout(()=>screen.remove(),1050);
+    },wait);
+  }
+  if(document.readyState==="complete") finishLoading();
+  else window.addEventListener("load",finishLoading,{once:true});
+  // Fallback agar overlay tidak tertinggal bila ada resource yang lambat.
+  setTimeout(finishLoading,6500);
+})();
+
+</script>
+</body></html>
